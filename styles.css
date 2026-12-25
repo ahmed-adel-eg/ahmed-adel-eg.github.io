@@ -123,6 +123,7 @@ h1.name .outline{color:transparent;-webkit-text-stroke:2px var(--ink)}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* sections */
+.section[id],.contact{scroll-margin-top:74px}
 .section{
   max-width:var(--wrap);margin:0 auto;padding:clamp(52px,7.5vw,100px) var(--pad);
   display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(20px,4.5vw,60px);
