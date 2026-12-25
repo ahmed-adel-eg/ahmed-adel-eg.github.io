@@ -75,7 +75,18 @@ nav a{
 nav a:hover{color:var(--red);border-color:var(--red)}
 
 /* hero */
-.hero{position:relative;padding:clamp(40px,7vw,92px) 0 clamp(30px,5vw,64px)}
+.hero{position:relative;padding:clamp(30px,5.5vw,76px) 0 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(22px,4vw,60px);align-items:start}
+.hero-main{min-width:0}
+.hero-side{position:relative;width:clamp(146px,18vw,262px);margin-top:clamp(4px,1.2vw,16px)}
+.portrait{
+  position:relative;border-radius:50%;overflow:hidden;aspect-ratio:1/1;
+  border:1px solid rgba(163,29,24,.45);background:var(--cream-soft);
+  box-shadow:0 30px 60px -46px rgba(21,17,13,.85);
+}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-scene{margin-top:clamp(20px,3.4vw,44px);line-height:0;overflow:hidden}
+.hero-scene svg{display:block;width:100%;height:clamp(148px,21vw,266px)}
 .eyebrow{
   display:flex;align-items:center;gap:12px;margin:0;
   font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--red);
@@ -246,6 +257,10 @@ footer{
 }
 
 @media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-side{order:-1;width:116px;margin:0 0 22px}
+  .badge{display:none}
+  .hero-scene svg{height:clamp(132px,34vw,190px)}
   .section{grid-template-columns:1fr;gap:16px}
   .sec-body{max-width:none}
   .big{max-width:34ch}
@@ -264,13 +279,31 @@ footer{
 
 /* hero badge */
 .badge{
-  position:absolute;right:var(--pad);top:clamp(26px,5vw,64px);
-  display:flex;flex-direction:column;gap:3px;
+  position:absolute;left:-16px;bottom:-12px;
+  display:flex;flex-direction:column;gap:2px;
   border:1px solid var(--red);border-radius:6px;
-  padding:11px 15px;transform:rotate(-6deg);
+  padding:9px 13px;transform:rotate(-6deg);background:var(--cream);
   color:var(--red);text-align:left;
+  box-shadow:0 10px 26px -22px rgba(21,17,13,.9);
 }
-.badge span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
-.badge em{font-style:normal;font-size:10px;letter-spacing:.06em;color:var(--muted)}
+.badge span{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;white-space:nowrap}
+.badge em{font-style:normal;font-size:9.5px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
 .accent{color:var(--red)}
-@media (max-width:1100px){.badge{display:none}}
+
+/* icons */
+.ico{display:inline-flex;align-items:center}
+.ico svg{display:block}
+.sec-head .ico{
+  margin-top:16px;width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(163,29,24,.4);background:rgba(163,29,24,.06);
+  color:var(--red);align-items:center;justify-content:center;
+}
+.sec-head .ico svg{width:22px;height:22px}
+.chipgroup h3{display:flex;align-items:center}
+.chipgroup h3 .ico{color:var(--red);margin-right:7px}
+.chipgroup h3 .ico svg{width:15px;height:15px}
+
+/* keep the sticker off small screens (last so it wins) */
+@media (max-width:860px){
+  .badge{display:none}
+}
